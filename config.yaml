@@ -1,8 +1,13 @@
 module:
   hugoVersion:
-    min: 0.154.5
+    min: 0.152.2
   imports:
+    - path: github.com/CoveTar/acmecommon
     - path: github.com/hugoinaction/AcmeSupport
       mounts:
         - source: assets
           target: assets
+      # Note that the Hugo debug utilities are already initialized as a Hugo module and provide
+      # its mounts internally. Therefore, we do not need to set the mounts for this module
+      # manually.
+    - path: github.com/hugoinaction/hugo-debug-utils
